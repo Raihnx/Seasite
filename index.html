@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sea Site International - Engineering, Contracting & Oilfield Solutions</title>
+    <meta name="description" content="Premier engineering, contracting, oil & gas supplies, and facility management services in Doha, Qatar since 2006.">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #1e40af;
+            --secondary-blue: #3b82f6;
+            --light-blue: #dbeafe;
+            --dark-gray: #374151;
+            --light-gray: #f8fafc;
+            --white: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-blue);
+            border-radius: 3px;
+        }
+        
+        /* Navigation Styles */
+        .navbar {
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-blue) !important;
+        }
+        
+        .navbar-nav .nav-link {
+            font-weight: 500;
+            color: var(--dark-gray) !important;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: var(--primary-blue) !important;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+            font-weight: 600;
+            padding: 10px 25px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary-blue);
+            border-color: var(--secondary-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(30, 64, 175, 0.3);
+        }
+        
+        .btn-outline-primary {
+            color: var(--primary-blue);
+            border-color: var(--primary-blue);
+            font-weight: 600;
+            padding: 10px 25px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+            transform: translateY(-2px);
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(30, 64, 175, 0.9), rgba(59, 130, 246, 0.8)), 
+                        url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .hero-content p {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+        
+        .hero-buttons {
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Section Styles */
+        .section-padding {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark-gray);
+            margin-bottom: 1rem;
+        }
+        
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #6b7280;
+            margin-bottom: 3rem;
+        }
+        
+        /* About Section */
+        .about-section {
+            background-color: var(--light-gray);
+        }
+        
+        .stats-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+        
+        .stats-label {
+            font-size: 1rem;
+            color: var(--dark-gray);
+            font-weight: 500;
+        }
+        
+        /* Services Section */
+        .service-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(30, 64, 175, 0.2);
+        }
+        
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--light-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover .service-icon {
+            background: var(--primary-blue);
+            color: white;
+        }
+        
+        .service-icon i {
+            font-size: 2rem;
+            color: var(--primary-blue);
+        }
+        
+        .service-card:hover .service-icon i {
+            color: white;
+        }
+        
+        .service-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--dark-gray);
+            margin-bottom: 15px;
+        }
+        
+        /* Projects Section */
+        .project-card {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: scale(1.02);
+        }
+        
+        .project-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .project-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            padding: 30px 20px 20px;
+        }
+        
+        .project-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        /* Why Choose Us Section */
+        .feature-card {
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--light-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        
+        .feature-icon i {
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+        }
+        
+        .feature-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--dark-gray);
+            margin-bottom: 10px;
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            background-color: var(--light-gray);
+        }
+        
+        .contact-info-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--light-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+        }
+        
+        .contact-icon i {
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 0.25rem rgba(30, 64, 175, 0.25);
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--dark-gray);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer h5 {
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .footer a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer a:hover {
+            color: var(--secondary-blue);
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: var(--primary-blue);
+            color: white;
+            text-align: center;
+            line-height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--secondary-blue);
+            transform: translateY(-3px);
+        }
+        
+        /* Language Switcher */
+        .language-switcher {
+            background: none;
+            border: 1px solid var(--primary-blue);
+            color: var(--primary-blue);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .language-switcher:hover {
+            background: var(--primary-blue);
+            color: white;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .section-padding {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="fas fa-anchor me-2"></i>Sea Site International
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <button class="language-switcher me-3" onclick="toggleLanguage()">
+                        <i class="fas fa-globe me-1"></i><span id="langText">عربي</span>
+                    </button>
+                    <a href="#contact" class="btn btn-primary">Get Quote</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <div class="hero-content">
+                        <h1 id="heroTitle">Delivering Excellence in Engineering, Contracting & Oilfield Solutions</h1>
+                        <p id="heroSubtitle">Since 2006, Sea Site International has been Qatar's trusted partner for comprehensive engineering services, contracting solutions, and oilfield supplies.</p>
+                        <div class="hero-buttons">
+                            <a href="#contact" class="btn btn-primary btn-lg me-3">Get a Quote</a>
+                            <a href="#about" class="btn btn-outline-light btn-lg">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding about-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <h2 class="section-title" id="aboutTitle">About Sea Site International</h2>
+                    <p class="section-subtitle" id="aboutText">
+                        Established in 2006 and based in Doha, Qatar, Sea Site International has emerged as a leading provider of comprehensive engineering, contracting, and oilfield solutions. We serve government bodies, public corporations, SMEs, and international companies with our commitment to quality, cost-competitiveness, and strategic partnerships with leading manufacturers.
+                    </p>
+                    <div class="row mb-4">
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="feature-icon me-3">
+                                    <i class="fas fa-award"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1">Quality Assured</h6>
+                                    <small class="text-muted">ISO certified processes</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="feature-icon me-3">
+                                    <i class="fas fa-globe"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1">Global Reach</h6>
+                                    <small class="text-muted">International partnerships</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="row">
+                        <div class="col-6 mb-4">
+                            <div class="stats-card">
+                                <div class="stats-number">18+</div>
+                                <div class="stats-label">Years Experience</div>
+                            </div>
+                        </div>
+                        <div class="col-6 mb-4">
+                            <div class="stats-card">
+                                <div class="stats-number">500+</div>
+                                <div class="stats-label">Projects Completed</div>
+                            </div>
+                        </div>
+                        <div class="col-6 mb-4">
+                            <div class="stats-card">
+                                <div class="stats-number">50+</div>
+                                <div class="stats-label">Expert Team</div>
+                            </div>
+                        </div>
+                        <div class="col-6 mb-4">
+                            <div class="stats-card">
+                                <div class="stats-number">99%</div>
+                                <div class="stats-label">Client Satisfaction</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section-padding">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title" id="servicesTitle">Our Core Services</h2>
+                <p class="section-subtitle" id="servicesSubtitle">Comprehensive solutions tailored to meet your industrial and commercial needs</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-oil-well"></i>
+                        </div>
+                        <h4 class="service-title">Oil & Gas Supplies</h4>
+                        <p>Premium quality equipment, tools, and materials for upstream, midstream, and downstream operations in the oil and gas sector.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-hard-hat"></i>
+                        </div>
+                        <h4 class="service-title">Engineering & Contracting</h4>
+                        <p>Full-scale engineering solutions from design to implementation, including civil, mechanical, and electrical contracting services.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4 class="service-title">Manpower Supply</h4>
+                        <p>Skilled and experienced professionals across various disciplines to support your projects and operations efficiently.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <h4 class="service-title">Facility Management</h4>
+                        <p>Comprehensive facility management services ensuring optimal performance, maintenance, and operational efficiency.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section-padding about-section">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title" id="projectsTitle">Featured Projects</h2>
+                <p class="section-subtitle" id="projectsSubtitle">Showcasing our expertise across diverse industrial sectors</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="project-card">
+                        <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3')"></div>
+                        <div class="project-overlay">
+                            <h5 class="project-title">Qatar Energy Facility</h5>
+                            <p class="mb-0">Complete oilfield equipment supply and installation</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="project-card">
+                        <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3')"></div>
+                        <div class="project-overlay">
+                            <h5 class="project-title">Industrial Complex Construction</h5>
+                            <p class="mb-0">Engineering and contracting for major industrial facility</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="project-card">
+                        <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1587293852726-70cdb56c2866?ixlib=rb-4.0.3')"></div>
+                        <div class="project-overlay">
+                            <h5 class="project-title">Government Infrastructure</h5>
+                            <p class="mb-0">Facility management for government buildings</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title" id="whyTitle">Why Choose Sea Site International</h2>
+                <p class="section-subtitle" id="whySubtitle">Our commitment to excellence sets us apart in the industry</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h5 class="feature-title">Quality Assurance</h5>
+                        <p>Rigorous quality control processes and ISO-certified standards ensure superior deliverables.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h5 class="feature-title">Reliability</h5>
+                        <p>Proven track record of on-time delivery and consistent performance across all projects.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h5 class="feature-title">Advanced Technology</h5>
+                        <p>Cutting-edge technology and modern equipment to deliver innovative solutions.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <h5 class="feature-title">Competitive Pricing</h5>
+                        <p>Cost-effective solutions without compromising on quality or service standards.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding contact-section">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title" id="contactTitle">Get In Touch</h2>
+                <p class="section-subtitle" id="contactSubtitle">Ready to discuss your next project? Contact us today for a consultation</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 mb-4" data-aos="fade-right">
+                    <div class="contact-info-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h6>Phone</h6>
+                        <p class="mb-0">+974 4444 7777</p>
+                        <p class="mb-0">+974 5555 8888</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4" data-aos="fade-up">
+                    <div class="contact-info-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h6>Email</h6>
+                        <p class="mb-0">info@seasiteintl.com</p>
+                        <p class="mb-0">sales@seasiteintl.com</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4" data-aos="fade-left">
+                    <div class="contact-info-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h6>Office</h6>
+                        <p class="mb-0">Doha, Qatar</p>
+                        <p class="mb-0">P.O. Box 12345</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-5">
+                <div class="col-lg-8 mx-auto" data-aos="fade-up">
+                    <form id="contactForm" action="https://formspree.io/f/xqadlbwo" method="POST" class="bg-white p-4 rounded-3 shadow">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                        <label for="name" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" name="_replyto" required>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="phone" class="form-label">Phone</label>
+                        <input type="tel" class="form-control" id="phone" name="phone">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="service" class="form-label">Service Interested</label>
+                        <select class="form-control" id="service" name="service">
+                            <option>Oil & Gas Supplies</option>
+                            <option>Engineering & Contracting</option>
+                            <option>Manpower Supply</option>
+                            <option>Facility Management</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="message" class="form-label">Message</label>
+                    <textarea class="form-control" id="message" name="message" rows="5" placeholder="Tell us about your project requirements..." required></textarea>
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary btn-lg">Send Message</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5><i class="fas fa-anchor me-2"></i>Sea Site International</h5>
+                    <p class="mb-3">Leading provider of engineering, contracting, and oilfield solutions in Qatar since 2006.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Services</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#services">Oil & Gas Supplies</a></li>
+                        <li><a href="#services">Engineering</a></li>
+                        <li><a href="#services">Contracting</a></li>
+                        <li><a href="#services">Manpower</a></li>
+                        <li><a href="#services">Facility Management</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Company</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">News</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5>Contact Info</h5>
+                    <div class="d-flex align-items-center mb-2">
+                        <i class="fas fa-map-marker-alt me-3"></i>
+                        <span>Doha, Qatar</span>
+                    </div>
+                    <div class="d-flex align-items-center mb-2">
+                        <i class="fas fa-phone me-3"></i>
+                        <span>+974 4444 7777</span>
+                    </div>
+                    <div class="d-flex align-items-center mb-2">
+                        <i class="fas fa-envelope me-3"></i>
+                        <span>info@seasiteintl.com</span>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-globe me-3"></i>
+                        <span>www.seasiteintl.com</span>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2024 Sea Site International. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="me-3">Privacy Policy</a>
+                    <a href="#" class="me-3">Terms of Service</a>
+                    <a href="#">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Language content
+        const content = {
+            en: {
+                heroTitle: "Delivering Excellence in Engineering, Contracting & Oilfield Solutions",
+                heroSubtitle: "Since 2006, Sea Site International has been Qatar's trusted partner for comprehensive engineering services, contracting solutions, and oilfield supplies.",
+                aboutTitle: "About Sea Site International",
+                aboutText: "Established in 2006 and based in Doha, Qatar, Sea Site International has emerged as a leading provider of comprehensive engineering, contracting, and oilfield solutions. We serve government bodies, public corporations, SMEs, and international companies with our commitment to quality, cost-competitiveness, and strategic partnerships with leading manufacturers.",
+                servicesTitle: "Our Core Services",
+                servicesSubtitle: "Comprehensive solutions tailored to meet your industrial and commercial needs",
+                projectsTitle: "Featured Projects",
+                projectsSubtitle: "Showcasing our expertise across diverse industrial sectors",
+                whyTitle: "Why Choose Sea Site International",
+                whySubtitle: "Our commitment to excellence sets us apart in the industry",
+                contactTitle: "Get In Touch",
+                contactSubtitle: "Ready to discuss your next project? Contact us today for a consultation",
+                langText: "عربي"
+            },
+            ar: {
+                heroTitle: "تقديم التميز في الهندسة والمقاولات وحلول حقول النفط",
+                heroSubtitle: "منذ عام 2006، كانت شركة سي سايت الدولية الشريك الموثوق لقطر في تقديم الخدمات الهندسية الشاملة وحلول المقاولات ومستلزمات حقول النفط.",
+                aboutTitle: "حول شركة سي سايت الدولية",
+                aboutText: "تأسست في عام 2006 ومقرها في الدوحة، قطر، برزت شركة سي سايت الدولية كمزود رائد للحلول الهندسية والمقاولات وحلول حقول النفط الشاملة. نحن نخدم الهيئات الحكومية والشركات العامة والشركات الصغيرة والمتوسطة والشركات الدولية بالتزامنا بالجودة والقدرة التنافسية في التكلفة والشراكات الاستراتيجية مع الشركات المصنعة الرائدة.",
+                servicesTitle: "خدماتنا الأساسية",
+                servicesSubtitle: "حلول شاملة مصممة لتلبية احتياجاتكم الصناعية والتجارية",
+                projectsTitle: "المشاريع المميزة",
+                projectsSubtitle: "عرض خبرتنا عبر القطاعات الصناعية المتنوعة",
+                whyTitle: "لماذا تختار شركة سي سايت الدولية",
+                whySubtitle: "التزامنا بالتميز يميزنا في الصناعة",
+                contactTitle: "تواصل معنا",
+                contactSubtitle: "مستعد لمناقشة مشروعك القادم؟ اتصل بنا اليوم للحصول على استشارة",
+                langText: "English"
+            }
+        };
+
+        let currentLang = 'en';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            updateContent();
+            
+            // Toggle RTL for Arabic
+            if (currentLang === 'ar') {
+                document.body.setAttribute('dir', 'rtl');
+                document.documentElement.setAttribute('lang', 'ar');
+            } else {
+                document.body.setAttribute('dir', 'ltr');
+                document.documentElement.setAttribute('lang', 'en');
+            }
+        }
+
+        function updateContent() {
+            const lang = content[currentLang];
+            
+            document.getElementById('heroTitle').textContent = lang.heroTitle;
+            document.getElementById('heroSubtitle').textContent = lang.heroSubtitle;
+            document.getElementById('aboutTitle').textContent = lang.aboutTitle;
+            document.getElementById('aboutText').textContent = lang.aboutText;
+            document.getElementById('servicesTitle').textContent = lang.servicesTitle;
+            document.getElementById('servicesSubtitle').textContent = lang.servicesSubtitle;
+            document.getElementById('projectsTitle').textContent = lang.projectsTitle;
+            document.getElementById('projectsSubtitle').textContent = lang.projectsSubtitle;
+            document.getElementById('whyTitle').textContent = lang.whyTitle;
+            document.getElementById('whySubtitle').textContent = lang.whySubtitle;
+            document.getElementById('contactTitle').textContent = lang.contactTitle;
+            document.getElementById('contactSubtitle').textContent = lang.contactSubtitle;
+            document.getElementById('langText').textContent = lang.langText;
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Navbar background change on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.backgroundColor = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                navbar.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+
+        // Form submission
+        const form = document.getElementById('contactForm');
+
+form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    let formData = new FormData(form);
+
+    let response = await fetch(form.action, {
+        method: form.method,
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+    });
+
+    if (response.ok) {
+        alert("✅ Thank you! Your message has been sent.");
+        form.reset();
+    } else {
+        alert("❌ Oops! There was a problem sending your message.");
+    }
+});
+
+
+        // Counter animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stats-number');
+            counters.forEach(counter => {
+                const target = parseInt(counter.textContent.replace('+', '').replace('%', ''));
+                const suffix = counter.textContent.includes('+') ? '+' : counter.textContent.includes('%') ? '%' : '';
+                let current = 0;
+                const increment = target / 50;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        counter.textContent = target + suffix;
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.floor(current) + suffix;
+                    }
+                }, 30);
+            });
+        }
+
+        // Trigger counter animation when about section is visible
+        const aboutSection = document.getElementById('about');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    observer.unobserve(entry.target);
+                }
+            });
+        });
+        observer.observe(aboutSection);
+    </script>
+</body>
+</html>
